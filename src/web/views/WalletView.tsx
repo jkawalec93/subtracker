@@ -552,8 +552,8 @@ export function WalletView({
 
           {form.kind === 'card' ? (
             <>
-              <div className="grid gap-3 sm:grid-cols-4">
-                <div className="sm:col-span-2">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
                   <label className="mb-1 block text-xs text-slate-400">
                     Organizacja
                   </label>
@@ -575,7 +575,7 @@ export function WalletView({
                 </div>
                 <div>
                   <label className="mb-1 block text-xs text-slate-400">
-                    Ostatnie 4 cyfry
+                    Ostatnie 4 cyfry (opcjonalnie)
                   </label>
                   <input
                     type="text"
@@ -589,35 +589,40 @@ export function WalletView({
                     className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-slate-100 outline-none focus:border-indigo-500"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <div>
-                    <label className="mb-1 block text-xs text-slate-400">MM</label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={12}
-                      required
-                      value={form.expiryMonth}
-                      onChange={(e) =>
-                        setForm((f) => ({ ...f, expiryMonth: e.target.value }))
-                      }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 font-mono text-sm text-slate-100 outline-none focus:border-indigo-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs text-slate-400">RRRR</label>
-                    <input
-                      type="number"
-                      min={2020}
-                      max={2099}
-                      required
-                      value={form.expiryYear}
-                      onChange={(e) =>
-                        setForm((f) => ({ ...f, expiryYear: e.target.value }))
-                      }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 font-mono text-sm text-slate-100 outline-none focus:border-indigo-500"
-                    />
-                  </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs text-slate-400">
+                    Miesiąc ważności (MM)
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={12}
+                    required
+                    value={form.expiryMonth}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, expiryMonth: e.target.value }))
+                    }
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-slate-100 outline-none focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-slate-400">
+                    Rok ważności (RRRR)
+                  </label>
+                  <input
+                    type="number"
+                    min={2020}
+                    max={2099}
+                    required
+                    value={form.expiryYear}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, expiryYear: e.target.value }))
+                    }
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-slate-100 outline-none focus:border-indigo-500"
+                  />
                 </div>
               </div>
 
