@@ -8,6 +8,7 @@ import {
   Tag,
   Trash2,
 } from 'lucide-react';
+import { getNextBillingDate } from '@domain/dates';
 import type {
   IntervalUnit,
   ServiceKind,
@@ -215,8 +216,8 @@ export function ServicesView({
             editingService.kind === 'subscription' ? form.intervalUnit : null,
           intervalCount:
             editingService.kind === 'subscription' &&
-            Number.isInteger(intervalCount) &&
-            intervalCount >= 1
+              Number.isInteger(intervalCount) &&
+              intervalCount >= 1
               ? intervalCount
               : null,
           billingAnchorDate:
@@ -419,9 +420,24 @@ export function ServicesView({
                         Koniec trialu: {svc.trialEndsAt}
                       </span>
                     )}
-                    {svc.kind === 'subscription' && svc.status === 'active' && svc.billingAnchorDate && (
-                      <span>Kotwica cyklu: {svc.billingAnchorDate}</span>
-                    )}
+                    {svc.kind === 'subscription' &&
+                      svc.status === 'active' &&
+                      svc.billingAnchorDate &&
+                      svc.intervalUnit &&
+                      svc.intervalCount && (
+                        <span>
+                          Następna płatność:{' '}
+                          <span className="text-slate-300">
+                            {getNextBillingDate(
+                              svc.billingAnchorDate,
+                              svc.intervalUnit,
+                              svc.intervalCount,
+                              today,
+                              true,
+                            )}
+                          </span>
+                        </span>
+                      )}
                     {svc.status === 'cancelled' && svc.paidUntil && (
                       <span>Opłacone do: {svc.paidUntil}</span>
                     )}
@@ -493,11 +509,10 @@ export function ServicesView({
                 onClick={() =>
                   setForm((f) => ({ ...f, kind: 'subscription', status: 'active' }))
                 }
-                className={`rounded-md py-1.5 text-xs font-medium transition ${
-                  form.kind === 'subscription'
+                className={`rounded-md py-1.5 text-xs font-medium transition ${form.kind === 'subscription'
                     ? 'bg-indigo-600 text-white'
                     : 'text-slate-400 hover:text-slate-200'
-                }`}
+                  }`}
               >
                 Subskrypcja cykliczna
               </button>
@@ -506,11 +521,10 @@ export function ServicesView({
                 onClick={() =>
                   setForm((f) => ({ ...f, kind: 'on_demand', status: 'active' }))
                 }
-                className={`rounded-md py-1.5 text-xs font-medium transition ${
-                  form.kind === 'on_demand'
+                className={`rounded-md py-1.5 text-xs font-medium transition ${form.kind === 'on_demand'
                     ? 'bg-indigo-600 text-white'
                     : 'text-slate-400 hover:text-slate-200'
-                }`}
+                  }`}
               >
                 Usługa On-Demand
               </button>
@@ -673,9 +687,9 @@ export function ServicesView({
                   <div>
                     <label className="mb-1 block text-xs text-slate-400">
                       {editingService?.status === 'paused' &&
-                      form.status === 'active'
+                        form.status === 'active'
                         ? 'Nowa data kolejnej płatności'
-                        : 'Data kotwicy płatności'}
+                        : 'Data kolejnej płatności'}
                     </label>
                     <input
                       type="date"
