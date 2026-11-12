@@ -120,6 +120,16 @@ describe('server config, auth, REST API, and SQLite backups', () => {
       expect(catRes.status).toBe(201);
       const cat = ((await catRes.json()) as { item: { id: string } }).item;
 
+      const dupCatRes = await app.request('/api/categories', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: 'Cloud' }),
+      });
+      expect(dupCatRes.status).toBe(409);
+      expect(await dupCatRes.json()).toEqual({
+        error: 'Kategoria o takiej nazwie już istnieje.',
+      });
+
       const cardRes = await app.request('/api/payment-methods', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

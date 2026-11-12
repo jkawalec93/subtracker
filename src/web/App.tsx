@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  AlertCircle,
+  CheckCircle2,
   CreditCard,
   LayoutDashboard,
   Layers,
@@ -7,6 +9,7 @@ import {
   ReceiptText,
   Settings,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import { api, ApiError } from './api';
 import type {
@@ -108,6 +111,12 @@ export function App() {
       showError('Brak połączenia z lokalnym serwerem SubTrack.');
     }
   }, [loadAll, showError]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const id = window.setTimeout(() => setNotice(null), 5000);
+    return () => window.clearTimeout(id);
+  }, [notice]);
 
   useEffect(() => {
     void checkAuthAndLoad();
@@ -263,34 +272,44 @@ export function App() {
         )}
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 px-4 py-6 sm:px-8 lg:py-8">
-        <div className="mx-auto max-w-6xl space-y-5">
+      {/* Floating Notifications (above modals) */}
+      {(error || notice) && (
+        <div className="fixed right-4 top-4 z-[60] flex w-full max-w-md flex-col gap-2">
           {error && (
-            <div className="flex items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
-              <span>{error}</span>
+            <div className="flex items-start gap-3 rounded-xl border border-rose-500/40 bg-slate-900/95 px-4 py-3 text-sm text-rose-200 shadow-2xl backdrop-blur">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <span className="flex-1">{error}</span>
               <button
                 type="button"
                 onClick={() => setError(null)}
-                className="text-xs text-rose-300 underline"
+                className="rounded-md p-0.5 text-rose-300/80 transition hover:bg-rose-500/20 hover:text-rose-100"
+                aria-label="Zamknij komunikat błędu"
               >
-                Zamknij
+                <X className="h-4 w-4" />
               </button>
             </div>
           )}
 
           {notice && (
-            <div className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
-              <span>{notice}</span>
+            <div className="flex items-start gap-3 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-3 text-sm text-emerald-200 shadow-2xl backdrop-blur">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+              <span className="flex-1">{notice}</span>
               <button
                 type="button"
                 onClick={() => setNotice(null)}
-                className="text-xs text-emerald-300 underline"
+                className="rounded-md p-0.5 text-emerald-300/80 transition hover:bg-emerald-500/20 hover:text-emerald-100"
+                aria-label="Zamknij powiadomienie"
               >
-                Zamknij
+                <X className="h-4 w-4" />
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Main Content */}
+      <main className="flex-1 px-4 py-6 sm:px-8 lg:py-8">
+        <div className="mx-auto max-w-6xl space-y-5">
 
           {activeTab === 'dashboard' && (
             <DashboardView
