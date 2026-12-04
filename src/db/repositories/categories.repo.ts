@@ -26,8 +26,17 @@ export class CategoriesRepository {
   create(name: string): CategoryRecord {
     const trimmed = name.trim();
     if (!trimmed) {
-      throw new Error('Category name is required.');
+      throw new Error('Nazwa kategorii jest wymagana.');
     }
+    const duplicate = this.db
+      .select()
+      .from(categories)
+      .where(and(eq(categories.name, trimmed), isNull(categories.deletedAt)))
+      .get();
+    if (duplicate) {
+      throw new Error('Kategoria o takiej nazwie już istnieje.');
+    }
+
     const now = new Date().toISOString();
     const [inserted] = this.db
       .insert(categories)
@@ -42,7 +51,7 @@ export class CategoriesRepository {
       .all();
 
     if (!inserted) {
-      throw new Error('Failed to create category.');
+      throw new Error('Nie udało się utworzyć kategorii.');
     }
     return inserted;
   }
@@ -50,8 +59,17 @@ export class CategoriesRepository {
   update(id: string, name: string): CategoryRecord {
     const trimmed = name.trim();
     if (!trimmed) {
-      throw new Error('Category name is required.');
+      throw new Error('Nazwa kategorii jest wymagana.');
     }
+    const existingWithName = this.db
+      .select()
+      .from(categories)
+      .where(and(eq(categories.name, trimmed), isNull(categories.deletedAt)))
+      .get();
+    if (existingWithName && existingWithName.id !== id) {
+      throw new Error('Kategoria o takiej nazwie już istnieje.');
+    }
+
     const now = new Date().toISOString();
     const [updated] = this.db
       .update(categories)
@@ -61,7 +79,7 @@ export class CategoriesRepository {
       .all();
 
     if (!updated) {
-      throw new Error('Category not found.');
+      throw new Error('Nie znaleziono kategorii.');
     }
     return updated;
   }
