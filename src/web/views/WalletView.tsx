@@ -262,13 +262,12 @@ export function WalletView({
             return (
               <div
                 key={m.id}
-                className={`rounded-xl border p-4 transition ${
-                  m.archivedAt !== null
+                className={`rounded-xl border p-4 transition ${m.archivedAt !== null
                     ? 'border-slate-800/70 bg-slate-900/35 opacity-70'
                     : m.health.healthy
                       ? 'border-slate-800 bg-slate-900/75'
                       : 'border-rose-500/30 bg-rose-500/5'
-                }`}
+                  }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -390,11 +389,10 @@ export function WalletView({
               return (
                 <div
                   key={detail.migration.id}
-                  className={`rounded-xl border p-5 ${
-                    isHighlighted
+                  className={`rounded-xl border p-5 ${isHighlighted
                       ? 'border-indigo-500/60 bg-slate-900'
                       : 'border-slate-800 bg-slate-900/75'
-                  }`}
+                    }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -424,11 +422,10 @@ export function WalletView({
                       </p>
                     </div>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs ${
-                        isCompleted
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs ${isCompleted
                           ? 'bg-emerald-500/15 text-emerald-300'
                           : 'bg-indigo-500/15 text-indigo-300'
-                      }`}
+                        }`}
                     >
                       {done}/{total}
                     </span>
@@ -466,11 +463,10 @@ export function WalletView({
                               )}
                               <div className="flex-1">
                                 <div
-                                  className={`text-sm font-medium ${
-                                    checked
+                                  className={`text-sm font-medium ${checked
                                       ? 'text-slate-400 line-through'
                                       : 'text-slate-100'
-                                  }`}
+                                    }`}
                                 >
                                   {label}
                                   {entry.service?.kind === 'on_demand' && (
@@ -484,8 +480,8 @@ export function WalletView({
                                     Usługi za pośrednikiem:{' '}
                                     {entry.dependentServices.length > 0
                                       ? entry.dependentServices
-                                          .map((s) => s.name)
-                                          .join(', ')
+                                        .map((s) => s.name)
+                                        .join(', ')
                                       : 'brak aktywnych'}
                                   </div>
                                 )}
